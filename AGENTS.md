@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## FacePass frontend architecture
+- Keep the demonstration identity, wallet and access state in the shared FacePass React provider; this prototype has no backend or browser persistence and must not collect biometric data.
+- Keep identification, payment and entry rules in the browser-safe simulation service, separate from views, so an existing FastAPI client can replace it later.
+- Use separate TanStack leaf routes for the landing, kiosk, festival gate, payment terminal and participant app; shared navigation and the provider belong in the root shell.

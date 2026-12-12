@@ -10,33 +10,73 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AplicatieRouteImport } from './routes/aplicatie'
+import { Route as ChioscRouteImport } from './routes/chiosc'
+import { Route as IntrareRouteImport } from './routes/intrare'
+import { Route as PlataRouteImport } from './routes/plata'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AplicatieRoute = AplicatieRouteImport.update({
+  id: '/aplicatie',
+  path: '/aplicatie',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ChioscRoute = ChioscRouteImport.update({
+  id: '/chiosc',
+  path: '/chiosc',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IntrareRoute = IntrareRouteImport.update({
+  id: '/intrare',
+  path: '/intrare',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlataRoute = PlataRouteImport.update({
+  id: '/plata',
+  path: '/plata',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/aplicatie': typeof AplicatieRoute
+  '/chiosc': typeof ChioscRoute
+  '/intrare': typeof IntrareRoute
+  '/plata': typeof PlataRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/aplicatie': typeof AplicatieRoute
+  '/chiosc': typeof ChioscRoute
+  '/intrare': typeof IntrareRoute
+  '/plata': typeof PlataRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/aplicatie': typeof AplicatieRoute
+  '/chiosc': typeof ChioscRoute
+  '/intrare': typeof IntrareRoute
+  '/plata': typeof PlataRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/aplicatie' | '/chiosc' | '/intrare' | '/plata'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/aplicatie' | '/chiosc' | '/intrare' | '/plata'
+  id: '__root__' | '/' | '/aplicatie' | '/chiosc' | '/intrare' | '/plata'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AplicatieRoute: typeof AplicatieRoute
+  ChioscRoute: typeof ChioscRoute
+  IntrareRoute: typeof IntrareRoute
+  PlataRoute: typeof PlataRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +88,43 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/aplicatie': {
+      id: '/aplicatie'
+      path: '/aplicatie'
+      fullPath: '/aplicatie'
+      preLoaderRoute: typeof AplicatieRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/chiosc': {
+      id: '/chiosc'
+      path: '/chiosc'
+      fullPath: '/chiosc'
+      preLoaderRoute: typeof ChioscRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/intrare': {
+      id: '/intrare'
+      path: '/intrare'
+      fullPath: '/intrare'
+      preLoaderRoute: typeof IntrareRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/plata': {
+      id: '/plata'
+      path: '/plata'
+      fullPath: '/plata'
+      preLoaderRoute: typeof PlataRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AplicatieRoute: AplicatieRoute,
+  ChioscRoute: ChioscRoute,
+  IntrareRoute: IntrareRoute,
+  PlataRoute: PlataRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
